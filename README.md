@@ -1,5 +1,7 @@
 # wsh-shell
 
+![demo](docs/demo.gif)
+
 A compact Unix shell in C with job control, background execution, and pipelines. Built to understand process creation, signals, and terminal control.
 
 ## Features
