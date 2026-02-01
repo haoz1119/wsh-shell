@@ -1,0 +1,4 @@
+wsh
+*.o
+*.tar.gz
+.DS_Store
