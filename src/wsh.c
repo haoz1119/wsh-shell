@@ -7,6 +7,25 @@
 
 #include "wsh.h"
 
+static int execute_builtin(char **argv, int argc) {
+    if (strcmp(argv[0], EXIT_CMD) == 0) {
+        exit(0);
+    }
+
+    if (strcmp(argv[0], CD_CMD) == 0) {
+        if (argc != 2) {
+            fprintf(stderr, "cd: wrong number of arguments\n");
+            return 1;
+        }
+        if (chdir(argv[1]) != 0) {
+            perror("cd");
+        }
+        return 1;
+    }
+
+    return 0;
+}
+
 static void run_command(char *line) {
     char *argv[MAX_CMD] = {0};
     int argc = 0;
@@ -27,6 +46,10 @@ static void run_command(char *line) {
     }
 
     argv[argc] = NULL;
+
+    if (execute_builtin(argv, argc)) {
+        return;
+    }
 
     pid_t pid = fork();
     if (pid == 0) {
