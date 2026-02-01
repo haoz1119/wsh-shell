@@ -7,6 +7,8 @@
 #define EXIT_CMD "exit"
 #define CD_CMD "cd"
 #define JOBS_CMD "jobs"
+#define FG_CMD "fg"
+#define BG_CMD "bg"
 #define MAX_JOBS 256
 #define MAX_CMD 256
 
